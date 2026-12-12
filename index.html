@@ -6,6 +6,7 @@
 <title>물타기 계산기 — 평단가·목표 평단 역산·본전 매도가 (2026)</title>
 <meta name="description" content="주식·코인 물타기 평단가 계산기. 최대 10회차 추가 매수 후 평단, 목표 평단까지 필요한 수량, 수수료·세금을 포함한 본전 매도가와 평가손익을 무료로 한 번에 계산합니다.">
 <link rel="canonical" href="https://umth77707-jpg.github.io/muldagi-calc/">
+<meta name="naver-site-verification" content="4bb7c89919cbf452efe50d8b8457ad87ac2e3e4c">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
@@ -154,6 +155,11 @@ details.fees summary{cursor:pointer;font-weight:700;min-height:40px;display:flex
 .faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .faq p{margin:0 0 12px;color:var(--fg)}
 code{font-size:.88em;background:var(--soft);padding:1px 5px;border-radius:5px}
+.calc-nav ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.calc-nav a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:700}
+.calc-nav a span{display:block;font-weight:400;font-size:.84rem;color:var(--muted);margin-top:2px}
+.calc-nav a[aria-current="page"]{border-color:var(--accent)}
+.calc-nav a:hover{border-color:var(--accent)}
 footer{color:var(--muted);font-size:.82rem;text-align:center;padding:16px 0 32px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
@@ -304,6 +310,15 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:16px 0 32px
   <details><summary>수수료와 세금은 얼마로 설정해야 하나요?</summary><p>기본값(매수·매도 수수료 0.015%, 거래세 0.20%)은 예시입니다. 수수료는 증권사·이벤트마다, 거래세는 시장과 연도에 따라 다르므로 본인 계좌 기준으로 수정하세요. 거래세가 없는 자산은 거래세를 0으로 두면 됩니다.</p></details>
   <details><summary>코인이나 미국주식처럼 소수점 수량도 계산되나요?</summary><p>네. 수량에 소수점을 입력할 수 있고, ‘소수점 수량 허용’을 켜면 금액 입력과 목표 평단 역산도 소수점 8자리까지 계산합니다. 달러 가격을 넣어도 계산식은 같고 화면의 ‘원’ 표기만 달라집니다.</p></details>
 </section>
+<nav class="calc-nav" aria-labelledby="h-more">
+  <h2 id="h-more">다른 계산기</h2>
+  <ul>
+    <li><a href="/muldagi-calc/" aria-current="page">물타기 계산기<span>추가 매수 후 평단·목표 평단 역산·본전 매도가</span></a></li>
+    <li><a href="/muldagi-calc/profit/">수익률·손절가 계산기<span>수수료 포함 순수익률, 목표가·손절가, 본전 회복 상승률</span></a></li>
+    <li><a href="/muldagi-calc/split/">분할매수 계획 계산기<span>투자금을 몇 번에 나눠 살지, 회차별 수량과 평단</span></a></li>
+    <li><a href="/muldagi-calc/us/">미국주식 물타기 계산기<span>달러 평단·원화 평단·평균 환율, 환차손익 분리</span></a></li>
+  </ul>
+</nav>
 </main>
 
 <footer>
