@@ -2,6 +2,7 @@
 
 평단가·목표 평단 역산·본전 매도가를 한 번에 계산하는 정적 웹사이트입니다.
 같은 사이트에 수익률·손절가, 분할매수 계획, 미국주식(환율 포함) 계산기도 함께 있습니다.
+프리랜서 3.3% 실수령·2027 최저임금·퇴직금 계산기(https://umth77707-jpg.github.io/freelancer-33-calc/)와 서로 링크되어 있습니다.
 HTML/CSS/바닐라 JS만 사용하고, 서버·DB·외부 라이브러리·외부 요청이 없습니다.
 
 ## 파일 구성
@@ -12,14 +13,16 @@ HTML/CSS/바닐라 JS만 사용하고, 서버·DB·외부 라이브러리·외�
 | `profit/index.html` | 주식 수익률·손절가 계산기 `/profit/` |
 | `split/index.html` | 분할매수 계획 계산기 `/split/` |
 | `us/index.html` | 미국주식 물타기 계산기(환율 포함) `/us/` |
+| `tax/index.html` | 해외주식 양도소득세 계산기 `/tax/` |
+| `dividend/index.html` | 배당금 계산기 `/dividend/` |
 | `404.html` | 없는 주소로 들어왔을 때 보여 줄 페이지 |
 | `robots.txt` | 검색엔진 전체 허용 + 사이트맵 위치 |
-| `sitemap.xml` | `/`, `/profit/`, `/split/`, `/us/` |
+| `sitemap.xml` | `/`, `/profit/`, `/split/`, `/us/`, `/tax/`, `/dividend/` |
 | `og*.jpg` | 페이지별 SNS 공유 미리보기 이미지 (1200×630, 페이지 자체는 불러오지 않음) |
 | `googlea357d43407d2019e.html`, `naver57f4904524bda5871978ac0ce6b478d9.html` | Google Search Console·네이버 서치어드바이저 소유확인 파일 (지우지 마세요) |
 | `34b275c51cd447b184ed19ad05d8f4f8.txt` | IndexNow 키 파일 (지우지 마세요) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리를 끄는 빈 파일 |
-| `tests/*.test.mjs` | 페이지별 계산 함수 단위 테스트 (`calc`=물타기, `profit`, `split`, `us`) |
+| `tests/*.test.mjs` | 페이지별 계산 함수 단위 테스트 (`calc`=물타기, `profit`, `split`, `us`, `tax`, `dividend`) |
 
 ## 로컬 실행
 
@@ -70,7 +73,7 @@ gh api -X POST repos/umth77707-jpg/muldagi-calc/pages \
 ### 배포 후 확인
 
 ```bash
-for u in "" profit/ split/ us/ sitemap.xml robots.txt; do
+for u in "" profit/ split/ us/ tax/ dividend/ sitemap.xml robots.txt; do
   printf "%s  %s\n" "$(curl -s -o /dev/null -w '%{http_code}' "https://umth77707-jpg.github.io/muldagi-calc/$u")" "$u"
 done
 curl -s https://umth77707-jpg.github.io/muldagi-calc/ | grep -o "<title>[^<]*</title>"
@@ -125,5 +128,5 @@ Vercel(`https://muldagi-calc.vercel.app`)은 같은 내용의 미러로 계속 �
 
 ```bash
 curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
-  -d '{"host":"umth77707-jpg.github.io","key":"34b275c51cd447b184ed19ad05d8f4f8","keyLocation":"https://umth77707-jpg.github.io/muldagi-calc/34b275c51cd447b184ed19ad05d8f4f8.txt","urlList":["https://umth77707-jpg.github.io/muldagi-calc/","https://umth77707-jpg.github.io/muldagi-calc/profit/","https://umth77707-jpg.github.io/muldagi-calc/split/","https://umth77707-jpg.github.io/muldagi-calc/us/"]}'
+  -d '{"host":"umth77707-jpg.github.io","key":"34b275c51cd447b184ed19ad05d8f4f8","keyLocation":"https://umth77707-jpg.github.io/muldagi-calc/34b275c51cd447b184ed19ad05d8f4f8.txt","urlList":["https://umth77707-jpg.github.io/muldagi-calc/","https://umth77707-jpg.github.io/muldagi-calc/profit/","https://umth77707-jpg.github.io/muldagi-calc/split/","https://umth77707-jpg.github.io/muldagi-calc/us/","https://umth77707-jpg.github.io/muldagi-calc/tax/","https://umth77707-jpg.github.io/muldagi-calc/dividend/"]}'
 ```
