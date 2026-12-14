@@ -9,4 +9,4 @@
 - 검색엔진 소유확인 파일(google…html, naver…html, BingSiteAuth.xml, IndexNow 키)은 등록 유지를 위해 그대로 둡니다.
 - **이 저장소에 계산기를 다시 올리지 마세요.** 같은 내용이 두 주소에 있으면 검색 순위가 나뉩니다.
 
-이동 대상 페이지: /, /dividend/, /profit/, /split/, /tax/, /us/
+이동 대상 페이지: /, /dividend/, /profit/, /split/, /tax/, /us/, /compound/
